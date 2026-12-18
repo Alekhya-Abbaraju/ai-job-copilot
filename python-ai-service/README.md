@@ -1,6 +1,6 @@
 # Python AI Service
 
-A Python FastAPI microservice that adds resume ingestion, vector search, retrieval-augmented generation (RAG), and a resume-to-job skill-gap workflow alongside the existing Java/Spring Boot backend.
+Implemented Python FastAPI microservice providing resume ingestion, vector search, retrieval-augmented generation (RAG), and a RAG-backed resume-to-job skill-gap workflow alongside the existing Java/Spring Boot backend. The Java backend is not yet integrated with this service.
 
 ## Stack
 - Python 3.11, FastAPI, Pydantic
@@ -38,4 +38,4 @@ A Python FastAPI microservice that adds resume ingestion, vector search, retriev
 This service is a separate API; the Java backend is not yet wired to call it. Configure authentication and derive `user_id` from the authenticated Java identity before exposing it publicly. The `user_id` field is a tenant filter, not authentication. For production, add file-size limits, malware scanning, rate limiting, secrets management, migrations, and integration tests.
 
 ## Tests
-Run `pytest` from this directory. Tests cover deterministic chunking; live Ollama/PostgreSQL integration requires those services running.
+Run `pytest` from this directory. Unit tests cover deterministic chunking. The test suite has not yet been run in this environment; live Ollama/PostgreSQL integration requires those services running.
