@@ -1,0 +1,20 @@
+services:
+  ai-service:
+    build: .
+    ports:
+      - "8001:8001"
+    env_file: .env
+    depends_on:
+      - vector-db
+  vector-db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ai_career
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
