@@ -187,3 +187,17 @@ Refer to each module's `package.json` for its available scripts and port configu
 ---
 
 *Built to simplify job searching through full-stack engineering and Generative AI.*
+
+
+## AI Engineering Roadmap: Python, RAG & Agentic AI
+
+The current implementation uses **Spring AI with Ollama/Qwen 2.5** for resume analysis. A separate Python AI service is documented as a proposed extension; it is not yet implemented or integrated.
+
+The proposed design covers:
+- **Python + FastAPI** as an AI orchestration service alongside the existing Java APIs.
+- **RAG:** document ingestion, section-aware chunking, embeddings, PostgreSQL/pgvector retrieval, metadata filtering, and source-grounded generation.
+- **Agentic AI:** a bounded tool registry for resume search, job-description retrieval, and skill-gap workflows, with schema validation and authorization checks.
+- **LLM reliability:** grounded prompts, insufficient-evidence handling, bounded retries, and output validation.
+- **Evaluation & observability:** retrieval relevance, faithfulness, citation correctness, tool-selection accuracy, latency, token usage, and cost.
+
+See [the proposed Python RAG and Agentic AI architecture](docs/AI_ARCHITECTURE.md) for the design, implementation phases, and security considerations. These capabilities should only be presented as implemented after the corresponding code and tests are added.
