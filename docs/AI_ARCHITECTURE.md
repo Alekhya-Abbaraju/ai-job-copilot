@@ -1,14 +1,14 @@
-# Python RAG & Agentic AI Extension
+# Python RAG Service Architecture
 
-> **Status: Proposed extension — not part of the currently implemented application.**
+> **Status: Initial Python service implementation committed.** The repository now contains a FastAPI service with document extraction, chunking, Ollama embedding calls, PostgreSQL/pgvector persistence, semantic retrieval, RAG answer generation, and a RAG-backed skill-gap endpoint. Runtime verification against Ollama and PostgreSQL, Java-to-Python integration, production authentication, and autonomous LLM tool calling remain pending.
 >
-> The existing application uses Java 21, Spring Boot, Spring AI, Ollama/Qwen 2.5, Apache Tika, Kafka, and PostgreSQL. This document describes a future Python service that can complement the existing Java services. Do not describe the Python/RAG/agent features as implemented until this service is built, integrated, and tested.
+> The existing Java 21/Spring Boot application remains the main application backend. The Python service is a separate AI API; it is not yet wired into the Java request flow.
 
 ## Goal
 
 Add a Python AI orchestration service for grounded resume and job-description analysis. Keep authentication, resume storage, job management, and existing business APIs in the Java services. The Python service would own retrieval-augmented generation (RAG) and controlled agent workflows.
 
-## Proposed architecture
+## Implemented service boundary and intended application architecture
 
 ```text
 React micro-frontends
@@ -49,7 +49,7 @@ LLM provider / local model (configurable)
 Structured response + source references
 ```
 
-## 1. Document ingestion
+## 1. Implemented document ingestion
 
 1. Receive an authenticated resume/document reference from the Java Resume Service; avoid duplicating file storage.
 2. Extract text using the existing Apache Tika capability or accept already-extracted text.
@@ -58,7 +58,7 @@ Structured response + source references
 5. Attach metadata such as user ID, resume ID, document version, section, page, and source.
 6. Generate embeddings and upsert chunks into pgvector. Re-index only when the document version or embedding model changes.
 
-## 2. Retrieval and grounded generation
+## 2. Implemented retrieval and grounded generation
 
 1. Convert the user's question into an embedding.
 2. Apply tenant/user and document filters before retrieval so one user's resume data cannot leak to another.
@@ -67,7 +67,7 @@ Structured response + source references
 5. Build a prompt from the user question, retrieved passages, source metadata, and concise instructions.
 6. Require the model to cite the supplied source references and return an explicit insufficient-evidence response when context is weak.
 
-## 3. Controlled agent and tool calling
+## 3. Next step: controlled agent and tool calling
 
 Expose a small allow-listed set of tools, for example:
 
@@ -78,7 +78,7 @@ Expose a small allow-listed set of tools, for example:
 
 Use typed input schemas, validate ownership and authorization in the service layer, enforce timeouts, cap tool calls/agent steps, and make write operations require explicit authorization. The model may propose a tool call; application code must validate and execute it. Never treat model-generated arguments as trusted.
 
-## 4. Reliability, latency, and safety
+## 4. Reliability, latency, and safety considerations
 
 - Use asynchronous I/O for network and database operations.
 - Cache reusable embeddings and safe, user-scoped retrieval results with version-aware invalidation.
@@ -88,7 +88,7 @@ Use typed input schemas, validate ownership and authorization in the service lay
 - Redact sensitive data from logs; never log secrets or full resumes unnecessarily.
 - Enforce per-user access control at retrieval and tool-execution boundaries.
 
-## 5. Evaluation
+## 5. Evaluation plan
 
 Create a small, versioned evaluation dataset of resume/job questions with expected source documents and reference answers. Track:
 
@@ -99,7 +99,7 @@ Create a small, versioned evaluation dataset of resume/job questions with expect
 
 Run regression evaluations whenever chunking, embedding models, prompts, retrieval settings, or LLM models change. Include adversarial tests for cross-user retrieval and prompt injection in uploaded documents.
 
-## 6. Suggested implementation phases
+## 6. Remaining implementation work
 
 1. Build a standalone FastAPI service with health checks, configuration, typed request/response models, and authentication between services.
 2. Implement ingestion, chunking, embedding generation, and pgvector persistence.
@@ -119,4 +119,4 @@ Run regression evaluations whenever chunking, embedding models, prompts, retriev
 - Pytest for unit and integration tests
 - Docker for packaging
 
-These are design recommendations, not claims about the current repository's implemented dependencies or capabilities.
+The Python service dependencies and endpoints are present in the repository. Optional LangChain/LangGraph orchestration, autonomous tool calling, Java integration, production hardening, and full integration/evaluation tests are not implemented yet.
