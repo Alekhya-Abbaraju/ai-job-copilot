@@ -189,15 +189,15 @@ Refer to each module's `package.json` for its available scripts and port configu
 *Built to simplify job searching through full-stack engineering and Generative AI.*
 
 
-## AI Engineering Roadmap: Python, RAG & Agentic AI
+## Python AI Service: RAG & Resume Intelligence
 
-The current implementation uses **Spring AI with Ollama/Qwen 2.5** for resume analysis. A separate Python AI service is documented as a proposed extension; it is not yet implemented or integrated.
+A separate **Python FastAPI service is now implemented in `python-ai-service/`** alongside the existing Java/Spring Boot application. It provides document ingestion, chunking, Ollama embeddings, pgvector storage, semantic retrieval, RAG-based answers, and a resume-to-job skill-gap workflow.
 
-The proposed design covers:
+Implemented capabilities include:
 - **Python + FastAPI** as an AI orchestration service alongside the existing Java APIs.
 - **RAG:** document ingestion, section-aware chunking, embeddings, PostgreSQL/pgvector retrieval, metadata filtering, and source-grounded generation.
 - **Agentic AI:** a bounded tool registry for resume search, job-description retrieval, and skill-gap workflows, with schema validation and authorization checks.
 - **LLM reliability:** grounded prompts, insufficient-evidence handling, bounded retries, and output validation.
 - **Evaluation & observability:** retrieval relevance, faithfulness, citation correctness, tool-selection accuracy, latency, token usage, and cost.
 
-See [the proposed Python RAG and Agentic AI architecture](docs/AI_ARCHITECTURE.md) for the design, implementation phases, and security considerations. These capabilities should only be presented as implemented after the corresponding code and tests are added.
+See [the Python RAG architecture and implementation notes](docs/AI_ARCHITECTURE.md) and the [Python service setup guide](python-ai-service/README.md). **Current limitations:** the Java backend is not yet connected to the Python service; the skill-gap endpoint is a RAG-backed workflow, not an autonomous tool-calling agent; and live Ollama/PostgreSQL execution has not yet been verified. Configure authentication and user identity propagation before exposing the service beyond local development.
